@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Codex Notarile Online di Salvatore Piazza: percorso pratico e progressivo per studiare notariato e lavoro in studio notarile." />
+  <title>Codex Notarile — Salvatore Piazza</title>
+  <style>
+:root {
+  --bg: #0d0a08;
+  --panel: rgba(255, 248, 235, 0.08);
+  --panel-strong: rgba(255, 248, 235, 0.13);
+  --paper: #fff8eb;
+  --ink: #f7efe4;
+  --muted: #b9aa99;
+  --gold: #d8aa54;
+  --gold-2: #f2d28b;
+  --brown: #2b1b12;
+  --line: rgba(255, 248, 235, 0.17);
+  --green: #8bd4a2;
+  --red: #ffb0a3;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(216, 170, 84, 0.24), transparent 34rem),
+    radial-gradient(circle at 85% 15%, rgba(141, 93, 46, 0.28), transparent 28rem),
+    linear-gradient(135deg, #0d0a08 0%, #19100b 52%, #0d0a08 100%);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.noise {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  opacity: .08;
+  background-image: repeating-linear-gradient(45deg, #fff 0 1px, transparent 1px 8px);
+  mix-blend-mode: overlay;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(18px);
+  background: rgba(13, 10, 8, 0.72);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px clamp(18px, 4vw, 56px);
+}
+
+.brand { display: inline-flex; gap: 12px; align-items: center; color: var(--ink); text-decoration: none; }
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(242, 210, 139, .42);
+  border-radius: 14px;
+  color: var(--gold-2);
+  font-weight: 800;
+  letter-spacing: -.05em;
+  background: linear-gradient(145deg, rgba(242,210,139,.16), rgba(255,255,255,.02));
+}
+.brand strong { display: block; font-size: 15px; }
+.brand small { display: block; color: var(--muted); font-size: 12px; }
+
+.nav { display: flex; gap: 20px; }
+.nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+.nav a:hover { color: var(--gold-2); }
+
+.section { width: min(1180px, calc(100% - 36px)); margin: 0 auto; padding: 74px 0; }
+.hero { display: grid; grid-template-columns: 1.03fr .97fr; gap: 38px; align-items: center; min-height: calc(100vh - 78px); padding-top: 58px; }
+.eyebrow { color: var(--gold-2); text-transform: uppercase; letter-spacing: .18em; font-size: 12px; font-weight: 800; }
+h1 { font-size: clamp(46px, 8vw, 98px); line-height: .88; letter-spacing: -.08em; margin: 10px 0 24px; max-width: 850px; }
+h2 { font-size: clamp(32px, 5vw, 58px); line-height: .94; letter-spacing: -.06em; margin: 8px 0 14px; }
+h3 { margin: 0 0 10px; }
+.lead { color: var(--paper); font-size: clamp(18px, 2vw, 24px); line-height: 1.42; max-width: 700px; }
+.section-title { margin-bottom: 28px; }
+.section-title p { color: var(--muted); max-width: 720px; line-height: 1.7; }
+.row-title { display: flex; justify-content: space-between; gap: 22px; align-items: end; }
+.compact { margin-bottom: 0; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.btn {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 13px 19px;
+  color: var(--ink);
+  text-decoration: none;
+  background: rgba(255,255,255,.04);
+  cursor: pointer;
+  font-weight: 700;
+}
+.btn.primary { background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: #221407; border-color: transparent; }
+.btn.ghost:hover, .btn:hover { transform: translateY(-1px); }
+
+.hero-panel, .safe-box, .quiz-box, .dialog {
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(255,248,235,.13), rgba(255,248,235,.045));
+  border-radius: 32px;
+  box-shadow: var(--shadow);
+}
+.hero-panel { padding: 22px; min-height: 480px; }
+.panel-head { display: flex; gap: 8px; margin-bottom: 20px; }
+.dot { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,248,235,.25); }
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.stat-card {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 18px;
+  background: rgba(0,0,0,.16);
+}
+.stat-card span { display: block; color: var(--muted); font-size: 12px; }
+.stat-card strong { display: block; font-size: 32px; margin-top: 8px; letter-spacing: -.05em; }
+.timeline-mini { margin-top: 18px; display: grid; gap: 10px; }
+.mini-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: rgba(0,0,0,.14); }
+.mini-row span { color: var(--muted); font-size: 13px; }
+
+.roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.road-card { border: 1px solid var(--line); border-radius: 26px; padding: 20px; background: var(--panel); }
+.road-card ol { padding-left: 18px; color: var(--muted); line-height: 1.8; margin-bottom: 0; }
+.road-card strong { color: var(--gold-2); }
+
+.tools { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+input, select {
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: rgba(255,255,255,.06);
+  border-radius: 999px;
+  padding: 13px 15px;
+  outline: none;
+}
+input::placeholder { color: rgba(247,239,228,.5); }
+select option { color: #23170e; }
+
+.cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 20px;
+  background: rgba(255,248,235,.07);
+  transition: transform .18s ease, border .18s ease, background .18s ease;
+}
+.card:hover { transform: translateY(-3px); border-color: rgba(242,210,139,.44); background: rgba(255,248,235,.1); }
+.card-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 14px; }
+.badge { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; color: var(--gold-2); }
+.status { color: var(--green); font-size: 12px; }
+.card h3 { font-size: 23px; letter-spacing: -.04em; }
+.card p { color: var(--muted); line-height: 1.6; }
+.card-actions { display: flex; gap: 9px; margin-top: 18px; }
+.card-actions button { flex: 1; }
+.done { border-color: rgba(139,212,162,.48); }
+.done .status { color: var(--green); }
+
+.split { display: grid; grid-template-columns: .9fr 1.1fr; gap: 28px; align-items: center; }
+.safe-box { padding: 28px; }
+.safe-box p, .safe-box li { color: var(--muted); line-height: 1.7; }
+
+.quiz-box { padding: 26px; }
+.quiz-output { margin-top: 18px; padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: rgba(0,0,0,.16); color: var(--paper); line-height: 1.7; }
+
+.dialog { width: min(890px, calc(100% - 30px)); color: var(--ink); padding: 0; max-height: 86vh; overflow: auto; }
+.dialog::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(8px); }
+.dialog article { padding: 34px; }
+.close { position: sticky; top: 12px; float: right; margin: 12px; border: 1px solid var(--line); background: rgba(0,0,0,.35); color: var(--ink); width: 42px; height: 42px; border-radius: 50%; cursor: pointer; font-size: 24px; }
+.dialog h2 { margin-top: 0; }
+.dialog section { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 20px; }
+.dialog li { line-height: 1.7; color: var(--muted); }
+.dialog p { color: var(--muted); line-height: 1.8; }
+
+.footer { border-top: 1px solid var(--line); color: var(--muted); text-align: center; padding: 28px; font-size: 13px; }
+
+@media (max-width: 900px) {
+  .hero, .split, .roadmap, .cards-grid { grid-template-columns: 1fr; }
+  .nav { display: none; }
+  .row-title { display: block; }
+  .tools { justify-content: stretch; }
+  input, select { width: 100%; }
+  .hero-panel { min-height: auto; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Torna alla home">
+      <span class="brand-mark">CN</span>
+      <span>
+        <strong>Codex Notarile</strong>
+        <small>Salvatore Piazza</small>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="#percorso">Percorso</a>
+      <a href="#schede">Schede</a>
+      <a href="#arianna">Arianna</a>
+      <a href="#ripasso">Ripasso</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero section">
+      <div class="hero-copy">
+        <p class="eyebrow">Progetto vivo · Versione <span id="versionBadge">1.0</span></p>
+        <h1>Il tuo Codex per diventare forte nello studio notarile.</h1>
+        <p class="lead">Studio guidato, schede ordinate, quiz e ripasso. Ogni lezione diventa materiale permanente, pronto a crescere fino a diventare una vera web app personale.</p>
+        <div class="actions">
+          <a class="btn primary" href="#schede">Apri le schede</a>
+          <a class="btn ghost" href="#percorso">Vedi il percorso</a>
+        </div>
+      </div>
+      <div class="hero-panel" aria-label="Dashboard del Codex">
+        <div class="panel-head">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span>Schede</span>
+            <strong id="totalCards">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Completate</span>
+            <strong id="doneCards">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Progresso</span>
+            <strong id="progressPct">0%</strong>
+          </div>
+        </div>
+        <div class="timeline-mini" id="timelineMini"></div>
+      </div>
+    </section>
+
+    <section id="percorso" class="section">
+      <div class="section-title">
+        <p class="eyebrow">Strada maestra</p>
+        <h2>Percorso guidato</h2>
+        <p>Non devi scegliere ogni volta cosa studiare. Il Codex avanza dalle fondamenta alla pratica di studio, poi procure, immobiliare, mutui e Arianna.</p>
+      </div>
+      <div id="roadmap" class="roadmap"></div>
+    </section>
+
+    <section id="schede" class="section">
+      <div class="section-title row-title">
+        <div>
+          <p class="eyebrow">Archivio</p>
+          <h2>Schede del Codex</h2>
+          <p>Cerca, filtra e segna come studiate le schede. I progressi restano salvati nel browser.</p>
+        </div>
+        <div class="tools">
+          <input id="searchInput" type="search" placeholder="Cerca: procura, notaio, pratica..." />
+          <select id="areaFilter" aria-label="Filtra per area">
+            <option value="Tutte">Tutte le aree</option>
+          </select>
+        </div>
+      </div>
+      <div id="cardsGrid" class="cards-grid"></div>
+    </section>
+
+    <section id="arianna" class="section split">
+      <div class="section-title compact">
+        <p class="eyebrow">Libro IV</p>
+        <h2>Arianna, senza invenzioni</h2>
+        <p>Questa sezione resta prudente: sarà costruita solo con schermate oscurate, descrizioni tue e procedure reali dello studio.</p>
+      </div>
+      <div class="safe-box">
+        <h3>Regola assoluta</h3>
+        <p>Prima di caricare schermate o esempi, oscura sempre nomi, codici fiscali, indirizzi, dati catastali, importi, repertori, numeri pratica, dati bancari e documenti personali.</p>
+        <ul>
+          <li>Descrizione schermata → procedura pulita</li>
+          <li>Passaggio reale → guida personale</li>
+          <li>Dubbio operativo → scheda Arianna</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="ripasso" class="section">
+      <div class="section-title">
+        <p class="eyebrow">Allenamento</p>
+        <h2>Ripasso rapido</h2>
+        <p>Apri una domanda casuale dalle schede già inserite. Serve per fissare le basi ogni giorno.</p>
+      </div>
+      <div class="quiz-box">
+        <button class="btn primary" id="quizBtn">Genera domanda</button>
+        <div id="quizOutput" class="quiz-output">Premi il pulsante per iniziare.</div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="cardDialog" class="dialog">
+    <button class="close" id="closeDialog" aria-label="Chiudi">×</button>
+    <article id="dialogContent"></article>
+  </dialog>
+
+  <footer class="footer">
+    <p>Codex Notarile — progetto personale di studio. Non sostituisce la verifica della notaia, dei responsabili dello studio o delle fonti normative ufficiali.</p>
+  </footer>
+
+  <script>
+const APP_VERSION = "1.0";
+
+const PERCORSO = [
+  { step: "Fondamenta", items: ["001 Notaio", "002 Studio notarile", "003 Pratica notarile", "004 Parti dell'atto", "005 Forme degli atti"] },
+  { step: "Procure", items: ["006 Procura", "007 Generale e speciale", "008 Procura a vendere", "009 Procura ad acquistare"] },
+  { step: "Immobiliare", items: ["010 Compravendita", "011 Documenti", "012 Mutuo", "013 Relazione preliminare"] },
+  { step: "Studio e Arianna", items: ["014 Flusso pratica", "015 Telefonate", "016 Arianna base", "017 Archivio errori"] }
+];
+
+const SCHEDE_CODEX = [
+  {
+    id: "001",
+    title: "Che cos'è davvero il notaio",
+    area: "Fondamenta",
+    status: "Verificata",
+    level: "Base assoluta",
+    time: "8 min",
+    tags: ["notaio", "pubblico ufficiale", "pubblica fede"],
+    idea: "Il notaio non è solo una persona che firma: è un pubblico ufficiale che riceve atti, attribuisce pubblica fede, conserva gli atti e rilascia copie.",
+    simple: "Quando due o più persone devono compiere un atto importante, il notaio controlla identità, volontà, legalità e forma dell'atto. Poi crea o riceve un documento ufficiale destinato a produrre effetti giuridici.",
+    practical: "In studio ogni attività serve a preparare correttamente l'atto: raccogliere documenti, controllare dati, inserire soggetti, preparare bozze, verificare firme e gestire gli adempimenti successivi.",
+    mustKnow: [
+      "Il notaio è un pubblico ufficiale.",
+      "L'atto notarile non è un semplice foglio: ha valore ufficiale.",
+      "Lo studio notarile lavora per arrivare a un atto corretto, controllato e conservabile."
+    ],
+    questions: [
+      "Il cliente sta chiedendo un atto, una copia, una procura o una consulenza?",
+      "Chi sono le persone coinvolte?",
+      "Ci sono documenti già pronti?"
+    ],
+    errors: ["Pensare che il notaio serva solo per firmare.", "Sottovalutare documenti e dati apparentemente piccoli.", "Promettere al cliente una risposta senza verifica."],
+    quiz: [
+      { q: "Il notaio è solo un libero professionista?", a: "No, è anche pubblico ufficiale." },
+      { q: "Che cosa significa pubblica fede?", a: "Che l'atto ha una particolare forza ufficiale e probatoria." }
+    ]
+  },
+  {
+    id: "002",
+    title: "Che cos'è uno studio notarile",
+    area: "Fondamenta",
+    status: "Verificata + prassi da studio",
+    level: "Base pratica",
+    time: "10 min",
+    tags: ["studio", "organizzazione", "clienti", "flusso"],
+    idea: "Lo studio notarile è la macchina organizzativa che prepara, controlla, stipula e conserva atti notarili.",
+    simple: "Non è solo un ufficio dove si fanno appuntamenti. È un luogo dove una richiesta del cliente viene trasformata in una pratica, poi in documenti controllati, poi in un atto.",
+    practical: "Quando rispondi al telefono, fai scansioni, cerchi modelli o prendi appuntamenti, stai aiutando il flusso della pratica. Anche attività semplici possono incidere sull'ordine e sulla qualità del lavoro.",
+    mustKnow: [
+      "Ogni richiesta va classificata: procura, compravendita, mutuo, società, successione, copia, altro.",
+      "Lo studio lavora per fasi: richiesta, istruttoria, documenti, bozza, firma, adempimenti.",
+      "Non devi sapere tutto subito: devi raccogliere bene le informazioni."
+    ],
+    questions: [
+      "Che tipo di pratica sembra essere?",
+      "È una nuova pratica o una pratica già aperta?",
+      "Chi deve essere richiamato o informato?"
+    ],
+    errors: ["Trattare tutte le richieste come uguali.", "Non prendere nome e telefono.", "Non distinguere cliente, parte, agenzia, banca o commercialista."],
+    quiz: [
+      { q: "Lo studio notarile produce solo documenti?", a: "No, prepara atti giuridici controllati e gestisce pratiche complesse." },
+      { q: "Qual è il primo compito quando arriva una richiesta confusa?", a: "Classificarla e raccogliere i dati essenziali." }
+    ]
+  },
+  {
+    id: "003",
+    title: "Che cos'è una pratica notarile",
+    area: "Fondamenta",
+    status: "Verificata + prassi da studio",
+    level: "Base pratica",
+    time: "10 min",
+    tags: ["pratica", "fascicolo", "istruttoria", "Arianna"],
+    idea: "La pratica notarile è il contenitore organizzato di una richiesta: soggetti, documenti, controlli, comunicazioni, bozze, firma e adempimenti.",
+    simple: "Se un cliente vuole vendere casa, non esiste solo 'l'atto'. Esiste una pratica con persone, documenti, dati dell'immobile, controlli, banca, agenzia, appuntamenti e adempimenti.",
+    practical: "In Arianna o nel gestionale dello studio, la pratica serve a tenere insieme tutto ciò che riguarda quell'operazione. Per questo devi imparare a ragionare sempre per pratica, non per singolo foglio.",
+    mustKnow: [
+      "La pratica nasce da una richiesta.",
+      "La pratica contiene soggetti, documenti e attività.",
+      "L'atto finale è solo una fase del percorso, non tutto il percorso."
+    ],
+    questions: [
+      "Chi ha aperto o deve aprire la pratica?",
+      "Qual è il tipo di atto?",
+      "Quali documenti mancano?",
+      "C'è una data di stipula o una scadenza?"
+    ],
+    errors: ["Confondere pratica e atto.", "Perdere documenti ricevuti via mail o cartacei.", "Non segnare chi ha chiamato e perché."],
+    quiz: [
+      { q: "La pratica è uguale all'atto?", a: "No, la pratica è il contenitore dell'intero lavoro; l'atto è una fase." },
+      { q: "Perché la pratica è importante?", a: "Perché tiene insieme informazioni, documenti, comunicazioni e controlli." }
+    ]
+  },
+  {
+    id: "004",
+    title: "Chi sono le parti dell'atto",
+    area: "Fondamenta",
+    status: "Verificata + da collegare ai casi reali",
+    level: "Base essenziale",
+    time: "12 min",
+    tags: ["parti", "comparente", "rappresentanza", "cliente"],
+    idea: "Non tutte le persone che parlano con lo studio sono 'parti' dell'atto. Bisogna distinguere cliente, parte, comparente, rappresentato, procuratore e intermediario.",
+    simple: "Il cliente può essere chi chiama e paga, ma la parte è chi compie l'atto. Il comparente è chi si presenta davanti al notaio. Il procuratore firma per conto di un rappresentato.",
+    practical: "Questa distinzione ti serve al telefono e quando prepari documenti: devi capire chi firma, chi viene rappresentato, chi è solo intermediario e chi ha potere di dare istruzioni.",
+    mustKnow: [
+      "Cliente non significa sempre parte dell'atto.",
+      "Comparente è chi appare davanti al notaio per firmare/dichiarare.",
+      "Il procuratore agisce per conto del rappresentato.",
+      "Banca, agenzia e commercialista spesso sono intermediari, non parti dell'atto principale."
+    ],
+    questions: [
+      "Chi deve firmare?",
+      "Chi viene rappresentato?",
+      "Chi sta solo chiamando per conto di altri?",
+      "La persona ha titolo per dare istruzioni?"
+    ],
+    errors: ["Prendere istruzioni delicate da chi non è parte o non è autorizzato.", "Confondere procuratore e rappresentato.", "Inserire male i soggetti nella pratica."],
+    quiz: [
+      { q: "Chi è il procuratore?", a: "La persona che agisce in nome e per conto del rappresentato." },
+      { q: "L'agenzia immobiliare è sempre parte dell'atto?", a: "No, normalmente è un intermediario." }
+    ]
+  },
+  {
+    id: "005",
+    title: "Atto pubblico e scrittura privata autenticata",
+    area: "Fondamenta",
+    status: "Verificata",
+    level: "Base giuridica",
+    time: "12 min",
+    tags: ["atto pubblico", "scrittura privata", "autentica", "forma"],
+    idea: "Prima di studiare gli atti bisogna capire la forma: non tutti i documenti notarili sono uguali.",
+    simple: "Nell'atto pubblico il notaio riceve/formalizza l'atto con le formalità richieste. Nella scrittura privata autenticata, invece, il documento è sottoscritto dalle parti e il notaio autentica le firme.",
+    practical: "In studio sentirai parlare di atto, autentica, scrittura, procura, dichiarazione. Prima di preparare o cercare un modello, devi capire che forma serve per quell'operazione.",
+    mustKnow: [
+      "L'atto pubblico ha una forma forte e solenne.",
+      "La scrittura privata autenticata riguarda soprattutto l'autenticazione della sottoscrizione.",
+      "La forma dipende dal tipo di atto e dagli effetti che deve produrre."
+    ],
+    questions: [
+      "Serve atto pubblico o scrittura privata autenticata?",
+      "La forma è richiesta dalla legge o scelta dallo studio?",
+      "L'atto successivo richiede una procura in una forma specifica?"
+    ],
+    errors: ["Pensare che ogni firma autenticata sia uguale a un atto pubblico.", "Usare un modello senza capire la forma richiesta.", "Non verificare la forma con la notaia nei casi dubbi."],
+    quiz: [
+      { q: "Atto pubblico e scrittura privata autenticata sono la stessa cosa?", a: "No, sono forme diverse." },
+      { q: "Chi autentica la sottoscrizione?", a: "Il notaio o altro pubblico ufficiale autorizzato, nei casi previsti." }
+    ]
+  },
+  {
+    id: "006",
+    title: "Che cos'è una procura",
+    area: "Procure",
+    status: "Verificata + prassi da verificare nello studio",
+    level: "Primo atto operativo",
+    time: "15 min",
+    tags: ["procura", "rappresentato", "procuratore", "poteri"],
+    idea: "La procura è l'atto con cui una persona attribuisce a un'altra il potere di rappresentarla per compiere uno o più atti.",
+    simple: "Se una persona non può o non vuole firmare personalmente, può dare potere a un'altra persona. Però non basta dire 'delego mio figlio': bisogna capire per quale atto, con quali poteri e in quale forma.",
+    practical: "Quando prepari una procura non devi copiare e basta. Devi capire: chi dà la procura, chi riceve i poteri, per quale operazione, quali poteri servono, se c'è un immobile, una banca, una società o un atto già fissato.",
+    mustKnow: [
+      "Rappresentato = chi dà il potere.",
+      "Procuratore = chi userà il potere per firmare/agire.",
+      "Poteri = ciò che il procuratore può fare.",
+      "La procura deve essere adeguata all'atto da compiere."
+    ],
+    questions: [
+      "Per che cosa serve la procura?",
+      "Chi dà la procura?",
+      "Chi sarà il procuratore?",
+      "C'è già una bozza o una richiesta di banca/altro studio?",
+      "Riguarda vendita, acquisto, mutuo, successione, società o altro?"
+    ],
+    errors: ["Scrivere poteri troppo generici o insufficienti.", "Confondere rappresentato e procuratore.", "Non chiedere per quale atto serve.", "Non verificare se servono dati specifici dell'immobile o della banca."],
+    quiz: [
+      { q: "Chi è il rappresentato nella procura?", a: "La persona che conferisce il potere." },
+      { q: "Posso trattare una procura come una delega generica?", a: "No, va collegata all'operazione concreta." },
+      { q: "Qual è la prima domanda da fare al cliente?", a: "Per che cosa le serve la procura?" }
+    ]
+  }
+];
+
+  </script>
+  <script>
+const stateKey = "codex-notarile-progress-v1";
+const done = new Set(JSON.parse(localStorage.getItem(stateKey) || "[]"));
+
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+
+function saveProgress() {
+  localStorage.setItem(stateKey, JSON.stringify([...done]));
+  renderStats();
+}
+
+function renderStats() {
+  const total = SCHEDE_CODEX.length;
+  const completed = done.size;
+  const pct = total ? Math.round((completed / total) * 100) : 0;
+  $("#totalCards").textContent = total;
+  $("#doneCards").textContent = completed;
+  $("#progressPct").textContent = `${pct}%`;
+}
+
+function renderVersion() {
+  $("#versionBadge").textContent = APP_VERSION;
+}
+
+function renderMiniTimeline() {
+  const el = $("#timelineMini");
+  el.innerHTML = SCHEDE_CODEX.slice(-5).reverse().map(card => `
+    <div class="mini-row">
+      <strong>${card.id}</strong>
+      <span>${card.title}</span>
+    </div>
+  `).join("");
+}
+
+function renderRoadmap() {
+  const el = $("#roadmap");
+  el.innerHTML = PERCORSO.map(block => `
+    <div class="road-card">
+      <strong>${block.step}</strong>
+      <ol>${block.items.map(item => `<li>${item}</li>`).join("")}</ol>
+    </div>
+  `).join("");
+}
+
+function renderAreaFilter() {
+  const select = $("#areaFilter");
+  const areas = [...new Set(SCHEDE_CODEX.map(card => card.area))].sort();
+  select.innerHTML = `<option value="Tutte">Tutte le aree</option>` + areas.map(area => `<option value="${area}">${area}</option>`).join("");
+}
+
+function getFilteredCards() {
+  const query = $("#searchInput").value.trim().toLowerCase();
+  const area = $("#areaFilter").value;
+  return SCHEDE_CODEX.filter(card => {
+    const matchesArea = area === "Tutte" || card.area === area;
+    const haystack = [card.id, card.title, card.area, card.idea, card.simple, ...card.tags].join(" ").toLowerCase();
+    return matchesArea && haystack.includes(query);
+  });
+}
+
+function renderCards() {
+  const grid = $("#cardsGrid");
+  const cards = getFilteredCards();
+  grid.innerHTML = cards.map(card => {
+    const isDone = done.has(card.id);
+    return `
+      <article class="card ${isDone ? "done" : ""}">
+        <div class="card-top">
+          <span class="badge">Scheda ${card.id}</span>
+          <span class="status">${isDone ? "Studiata" : card.status}</span>
+        </div>
+        <h3>${card.title}</h3>
+        <p>${card.idea}</p>
+        <div class="card-actions">
+          <button class="btn ghost" onclick="openCard('${card.id}')">Apri</button>
+          <button class="btn primary" onclick="toggleDone('${card.id}')">${isDone ? "Ripassa" : "Segna studiata"}</button>
+        </div>
+      </article>
+    `;
+  }).join("") || `<p class="muted">Nessuna scheda trovata.</p>`;
+}
+
+function toggleDone(id) {
+  if (done.has(id)) done.delete(id);
+  else done.add(id);
+  saveProgress();
+  renderCards();
+}
+
+function list(items) {
+  return `<ul>${items.map(item => `<li>${item}</li>`).join("")}</ul>`;
+}
+
+function openCard(id) {
+  const card = SCHEDE_CODEX.find(item => item.id === id);
+  const dialog = $("#cardDialog");
+  $("#dialogContent").innerHTML = `
+    <p class="eyebrow">Scheda ${card.id} · ${card.area} · ${card.level}</p>
+    <h2>${card.title}</h2>
+    <p><strong>Stato fonte:</strong> ${card.status}</p>
+    <section><h3>Idea centrale</h3><p>${card.idea}</p></section>
+    <section><h3>Spiegazione semplice</h3><p>${card.simple}</p></section>
+    <section><h3>Pratica da studio</h3><p>${card.practical}</p></section>
+    <section><h3>Cose da sapere</h3>${list(card.mustKnow)}</section>
+    <section><h3>Domande utili</h3>${list(card.questions)}</section>
+    <section><h3>Errori da evitare</h3>${list(card.errors)}</section>
+    <section><h3>Mini quiz</h3>${card.quiz.map(item => `<p><strong>D:</strong> ${item.q}<br><strong>R:</strong> ${item.a}</p>`).join("")}</section>
+  `;
+  dialog.showModal();
+}
+
+function randomQuiz() {
+  const pool = SCHEDE_CODEX.flatMap(card => card.quiz.map(q => ({ ...q, card })));
+  const item = pool[Math.floor(Math.random() * pool.length)];
+  $("#quizOutput").innerHTML = `
+    <p class="eyebrow">Scheda ${item.card.id} · ${item.card.title}</p>
+    <h3>${item.q}</h3>
+    <details>
+      <summary>Mostra risposta</summary>
+      <p>${item.a}</p>
+    </details>
+  `;
+}
+
+window.openCard = openCard;
+window.toggleDone = toggleDone;
+
+$("#searchInput").addEventListener("input", renderCards);
+$("#areaFilter").addEventListener("change", renderCards);
+$("#closeDialog").addEventListener("click", () => $("#cardDialog").close());
+$("#quizBtn").addEventListener("click", randomQuiz);
+
+renderVersion();
+renderStats();
+renderMiniTimeline();
+renderRoadmap();
+renderAreaFilter();
+renderCards();
+
+  </script>
+</body>
+</html>
